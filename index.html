@@ -233,7 +233,6 @@
     <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="navLinks" aria-label="Toggle menu">☰</button>
     <ul class="nav-links" id="navLinks">
       <li><a href="#home">Home</a></li>
-      <li><a href="#labs">Labs</a></li>
       <li><a href="#projects">Projects</a></li>
       <li><a href="#reflection">Reflection</a></li>
       <li><a href="#skills">Skills</a></li>
@@ -252,9 +251,9 @@ With a solid foundation in computer science principles and an eagerness to conti
 
 I look forward to collaborating with like-minded professionals and applying my expertise to projects that push the boundaries of technology. Let’s connect and explore opportunities to create impactful solutions together in the exciting world of IT.</p>
   <div class="meta-row">
-    <span class="chip"><b>Programme:</b>Bachelor in Computer Science with Honours - Network Technology</span>
-    <span class="chip"><b>Instructor:</b>TS. DR. NUR HANIS SABRINA BINTI SUHAIMI</span>
-    <span class="chip"><b>Group Name:</b>Kawan2 Soman </span>
+    <span class="chip"><b>Programme:</b> Bachelor in Computer Science with Honours - Network Technology</span>
+    <span class="chip"><b>Instructor:</b> TS. DR. NUR HANIS SABRINA BINTI SUHAIMI</span>
+    <span class="chip"><b>Group Name:</b> Kawan2 Soman</span>
   </div>
 </header>
 
@@ -267,33 +266,29 @@ I look forward to collaborating with like-minded professionals and applying my e
         <div class="avatar" role="img" aria-label="Avatar placeholder for group member 1">1</div>
         <h3>SITI NUR ADLINA BINTI ABDUL AZIZ</h3>
         <span class="matric">Matric No: A216479</span>
-        <span class="role">Role: Group Leader</span>
-        <p>[Contribution]</p>
+        <span class="role">Role: Security Analyst</span>
+        <p>STRIDE threat modeling, Level 1 DFD design, and BOLA/IDOR (Flaw 1) vulnerability testing &amp; remediation.</p>
       </article>
       <article class="card member">
         <div class="avatar" role="img" aria-label="Avatar placeholder for group member 2">2</div>
         <h3>SOMAN A/L KANNALAN</h3>
         <span class="matric">Matric No: A216773</span>
-        <span class="role">Role: Group Member 4</span>
-        <p>Code Fix (Flaw 5B): Remove hardcoded DB passwords from
-        configdb.js and load them via environment variables (.env).</p>
-        <p>Code Fix (Flaw 6): Add JWT token verification middleware on the
-        pharmacy API and restrict CORS origins to trusted domains.</p>
-        <p>Shared Duty: Compile, format, and proofread the final Word/PDF report.</p>
+        <span class="role">Role: Lead Security Dev</span>
+        <p>Hardcoded secrets externalization via dotenv (Flaw 5B), JWT middleware for external pharmacy API (Flaw 6B), architecture &amp; e-Portfolio.</p>
       </article>
       <article class="card member">
         <div class="avatar" role="img" aria-label="Avatar placeholder for group member 3">3</div>
         <h3>MUHAMMAD DINIY BIN ZAMANI</h3>
         <span class="matric">Matric No: A216664</span>
-        <span class="role">Role: Group Member</span>
-        <p>[Contribution]</p>
+        <span class="role">Role: Security Engineer</span>
+        <p>Secure file upload &amp; path traversal defense (Flaw 4) and centralized error handling with audit logging (Flaw 5A).</p>
       </article>
       <article class="card member">
         <div class="avatar" role="img" aria-label="Avatar placeholder for group member 4">4</div>
         <h3>MUHAMMAD NUQMAN HAKIM BIN MOHD AINI</h3>
         <span class="matric">Matric No: A216383</span>
-        <span class="role">Role: Group Member</span>
-        <p>[Contribution]</p>
+        <span class="role">Role: AppSec Developer</span>
+        <p>SQL injection defense with parameterized prepared statements (Flaw 2) and Stored XSS input whitelisting, encoding &amp; CSP controls (Flaw 3).</p>
       </article>
     </div>
   </section>
@@ -302,70 +297,75 @@ I look forward to collaborating with like-minded professionals and applying my e
   <section id="projects" aria-labelledby="projects-title">
     <h2 id="projects-title">Projects</h2>
     <div class="project-brief">
-      <h3>[NAME]</h3>
-      <p><strong>Problem Statement:</strong> [1–2 SENTENCES]</p>
-      <p><strong>Vulnerability Solution:</strong> Six cases demonstrating live code vulnerability implementation, each with a video walkthrough and reflection.</p>
+      <h3>HealthTech Global Telehealth Platform Overhaul (Case Study 1)</h3>
+      <p><strong>Problem Statement:</strong> HealthTech Global’s baseline Node.js/Express telehealth prototype exposes sensitive patient PII/PHI, clinical notes, file storage, and pharmacy integration endpoints to critical authorization, injection, XSS, file upload, error-leakage, and secret-management flaws across trust boundaries.</p>
+      <p><strong>Vulnerability Solution:</strong> Six cases demonstrating live code vulnerability implementation, exploitation, and defense-in-depth remediation, each with a video walkthrough and reflection.</p>
     </div>
     <div class="grid cols-3">
       <article class="card">
-        <span class="tag">Case 1</span>
-        <h3>Login Test</h3>
-        <p>Live code vulnerability implementation for the login test case.</p>
+        <span class="tag">Case 1 · Flaw 1</span>
+        <h3>BOLA / IDOR on Patient Profile</h3>
+        <p><code>GET /api/v1/patients/:id/profile</code> lacked ownership and role checks, allowing Patient 1002 to read Patient 1003’s IC and confidential diagnosis; fixed with strict RBAC and ownership verification returning HTTP 403.</p>
         <div class="video-wrap">
-          <iframe src="https://www.youtube.com/embed/VIDEO_ID" title="Case 1 Login Test video" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+          <iframe src="https://www.youtube.com/embed/Khj9ZY3vBjg" title="Case 1 BOLA/IDOR Flaw 1 video" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
         </div>
-        <div class="reflection"><strong>Reflection</strong>[2–3 SENTENCES]</div>
-        <a class="btn" href="[LINK]" target="_blank" rel="noopener noreferrer">View on GitHub</a>
+        <div class="reflection"><strong>Reflection</strong>Authentication alone does not protect object-level records when identifiers are passed directly in URLs. Enforcing explicit ownership and role checks before querying patient records prevents unauthorized cross-patient PHI disclosure.</div>
+        <a class="btn" href="https://github.com/adlinadel04/TTTN3133-HealthTech-GroupKawanKawanSoman/tree/main?search=1" target="_blank" rel="noopener noreferrer">View on GitHub</a>
       </article>
+
       <article class="card">
-        <span class="tag">Case 2</span>
-        <h3>Data 1</h3>
-        <p>Live code vulnerability implementation for the Data 1 case.</p>
+        <span class="tag">Case 2 · Flaw 2</span>
+        <h3>SQL Injection in Clinical Search</h3>
+        <p><code>GET /api/v1/clinical/search</code> concatenated unsensitized <code>q</code> input into a SQL string; remediated with <code>node:sqlite</code> prepared statements, regex whitelisting, and <code>patient_id</code> scoping.</p>
         <div class="video-wrap">
-          <iframe src="https://www.youtube.com/embed/VIDEO_ID" title="Case 2 Data 1 video" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+          <iframe src="https://www.youtube.com/embed/4J7_9b3ufyk" title="Case 2 SQL Injection Flaw 2 video" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
         </div>
-        <div class="reflection"><strong>Reflection</strong>[2–3 SENTENCES]</div>
-        <a class="btn" href="[LINK]" target="_blank" rel="noopener noreferrer">View on GitHub</a>
+        <div class="reflection"><strong>Reflection</strong>Concatenating user input into query strings blurs data and SQL syntax, allowing tautologies like <code>' OR '1'='1</code> to expose all records. Combining bound parameters with input whitelisting and record ownership filters stops SQLi reliably.</div>
+        <a class="btn" href="https://github.com/adlinadel04/TTTN3133-HealthTech-GroupKawanKawanSoman/tree/main?search=1" target="_blank" rel="noopener noreferrer">View on GitHub</a>
       </article>
+
       <article class="card">
-        <span class="tag">Case 3</span>
-        <h3>Data 2</h3>
-        <p>Live code vulnerability implementation for the Data 2 case.</p>
+        <span class="tag">Case 3 · Flaw 3</span>
+        <h3>Stored XSS in Prescription Notes</h3>
+        <p><code>POST /api/v1/prescriptions/notes</code> and <code>GET /api/v1/prescriptions/view</code> stored and rendered raw HTML without encoding; fixed with input whitelisting, <code>escapeHtml()</code>, strict CSP, and <code>HttpOnly; SameSite=Strict</code> cookies.</p>
         <div class="video-wrap">
-          <iframe src="https://www.youtube.com/embed/VIDEO_ID" title="Case 3 Data 2 video" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+          <iframe src="https://www.youtube.com/embed/4J7_9b3ufyk" title="Case 3 Stored XSS Flaw 3 video" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
         </div>
-        <div class="reflection"><strong>Reflection</strong>[2–3 SENTENCES]</div>
-        <a class="btn" href="[LINK]" target="_blank" rel="noopener noreferrer">View on GitHub</a>
+        <div class="reflection"><strong>Reflection</strong>Persisting unencoded prescription notes lets script payloads execute in clinicians’ and patients’ browsers, risking session hijacking. Layering input validation, output encoding, CSP headers, and <code>HttpOnly</code> cookies creates strong defense in depth.</div>
+        <a class="btn" href="https://github.com/adlinadel04/TTTN3133-HealthTech-GroupKawanKawanSoman/tree/main?search=1" target="_blank" rel="noopener noreferrer">View on GitHub</a>
       </article>
+
       <article class="card">
-        <span class="tag">Case 4</span>
-        <h3>SQL Injection</h3>
-        <p>Live code vulnerability implementation for the SQL injection case.</p>
+        <span class="tag">Case 4 · Flaw 4</span>
+        <h3>Unrestricted File Upload &amp; Path Traversal</h3>
+        <p><code>POST /api/v1/lab-reports/upload</code> accepted arbitrary files and client filenames into <code>public/uploads/</code>; secured with memory storage, 5 MB cap, PDF extension/MIME + magic-byte checks, UUID naming, and <code>private_vault/</code> storage.</p>
         <div class="video-wrap">
-          <iframe src="https://www.youtube.com/embed/VIDEO_ID" title="Case 4 SQL Injection video" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+          <iframe src="https://www.youtube.com/embed/XqjLkTlKfeg" title="Case 4 Unrestricted File Upload Flaw 4 video" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
         </div>
-        <div class="reflection"><strong>Reflection</strong>[2–3 SENTENCES]</div>
-        <a class="btn" href="[LINK]" target="_blank" rel="noopener noreferrer">View on GitHub</a>
+        <div class="reflection"><strong>Reflection</strong>Trusting file extensions, MIME headers, or raw filenames in a public web directory invites web shells and path traversal. Validating magic bytes in memory, renaming with UUIDs, and storing outside the web root protects server integrity.</div>
+        <a class="btn" href="https://github.com/adlinadel04/TTTN3133-HealthTech-GroupKawanKawanSoman/tree/main?search=1" target="_blank" rel="noopener noreferrer">View on GitHub</a>
       </article>
+
       <article class="card">
-        <span class="tag">Case 5</span>
-        <h3>Placeholder 1</h3>
-        <p>Live code vulnerability implementation for the Placeholder 1 case.</p>
+        <span class="tag">Case 5 · Flaw 5A</span>
+        <h3>Verbose Stack Trace Leak</h3>
+        <p>Unhandled errors in the Express error handler leaked raw stack traces, internal file paths, and DB details; remediated by logging diagnostics privately to <code>logs/error-audit.log</code> with a reference ID while returning a generic HTTP 500 JSON error.</p>
         <div class="video-wrap">
-          <iframe src="https://www.youtube.com/embed/VIDEO_ID" title="Case 5 Placeholder 1 video" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+          <iframe src="https://www.youtube.com/embed/XqjLkTlKfeg" title="Case 5 Verbose Stack Trace Leak Flaw 5A video" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
         </div>
-        <div class="reflection"><strong>Reflection</strong>[2–3 SENTENCES]</div>
-        <a class="btn" href="[LINK]" target="_blank" rel="noopener noreferrer">View on GitHub</a>
+        <div class="reflection"><strong>Reflection</strong>Exposing stack traces and file paths to clients gives attackers valuable reconnaissance into server internals. Correlating generic client error responses with server-side audit logs preserves debuggability without leaking sensitive details.</div>
+        <a class="btn" href="https://github.com/adlinadel04/TTTN3133-HealthTech-GroupKawanKawanSoman/tree/main?search=1" target="_blank" rel="noopener noreferrer">View on GitHub</a>
       </article>
+
       <article class="card">
-        <span class="tag">Case 6</span>
-        <h3>Placeholder 2</h3>
-        <p>Live code vulnerability implementation for the Placeholder 2 case.</p>
+        <span class="tag">Case 6 · Flaw 5B &amp; 6B</span>
+        <h3>Hardcoded Secrets &amp; Unauthenticated Pharmacy API</h3>
+        <p><code>configdb.js</code> hardcoded database credentials while <code>POST /api/v1/external/pharmacy</code> lacked JWT checks; externalized secrets to <code>.env</code> via <code>dotenv</code> with startup checks and enforced <code>authenticateJwt</code> Bearer token verification.</p>
         <div class="video-wrap">
-          <iframe src="https://www.youtube.com/embed/VIDEO_ID" title="Case 6 Placeholder 2 video" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+          <iframe src="https://www.youtube.com/embed/e6kx2v2jvvA" title="Case 6 Hardcoded Secrets and JWT Middleware Flaw 5B/6B video" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
         </div>
-        <div class="reflection"><strong>Reflection</strong>[2–3 SENTENCES]</div>
-        <a class="btn" href="[LINK]" target="_blank" rel="noopener noreferrer">View on GitHub</a>
+        <div class="reflection"><strong>Reflection</strong>Hardcoding credentials in source code or leaving API routes unauthenticated exposes critical systems and patient orders to abuse. Moving secrets into environment variables excluded by <code>.gitignore</code> and verifying JWTs on every call strengthens boundary security.</div>
+        <a class="btn" href="https://github.com/adlinadel04/TTTN3133-HealthTech-GroupKawanKawanSoman/tree/main?search=1" target="_blank" rel="noopener noreferrer">View on GitHub</a>
       </article>
     </div>
   </section>
@@ -374,7 +374,7 @@ I look forward to collaborating with like-minded professionals and applying my e
   <section id="reflection" aria-labelledby="reflection-title">
     <h2 id="reflection-title">Reflection &amp; Learning Journey</h2>
     <div class="reflect-box">
-      <p>[3–4 SENTENCES]</p>
+      <p>Working on the HealthTech Global telehealth case study taught our team to map application endpoints and data stores to trust boundaries using STRIDE before writing patches. Moving from a vulnerable Node.js/Express baseline to a hardened implementation showed how single-point fixes fail when controls are bypassed, making defense in depth essential. Verifying each exploit before patching and confirming clean rejection or safe behavior afterward reinforced practical secure coding habits across our group. Collaborating in Kawan2 Soman also highlighted how clear code reviews, environment isolation, and structured logging turn security from an afterthought into part of everyday engineering.</p>
     </div>
   </section>
 
@@ -382,13 +382,18 @@ I look forward to collaborating with like-minded professionals and applying my e
   <section id="skills" aria-labelledby="skills-title">
     <h2 id="skills-title">Skills &amp; Tech Stack</h2>
     <ul class="skills" id="skillsList" aria-label="Skills and technologies">
-      <li>SQL Injection</li>
-      <li>Python</li>
-      <li>Room</li>
-      <li>Retrofit</li>
-      <li>Firebase Firestore</li>
-      <li>ML Kit</li>
-      <li>CameraX</li>
+      <li>Node.js</li>
+      <li>Express</li>
+      <li>STRIDE Threat Modeling</li>
+      <li>BOLA / IDOR Mitigation</li>
+      <li>SQL Injection Prevention</li>
+      <li>Parameterized Queries (node:sqlite)</li>
+      <li>Stored XSS &amp; CSP</li>
+      <li>Secure File Upload &amp; Magic Bytes</li>
+      <li>Error Handling &amp; Audit Logging</li>
+      <li>dotenv &amp; Environment Secrets</li>
+      <li>JWT Authentication</li>
+      <li>Git</li>
     </ul>
   </section>
 
@@ -396,16 +401,16 @@ I look forward to collaborating with like-minded professionals and applying my e
   <section id="resources" aria-labelledby="resources-title">
     <h2 id="resources-title">Resources</h2>
     <ul class="resources-list">
-      <li>[API / LIBRARY 1]</li>
-      <li>[API / LIBRARY 2]</li>
-      <li>[API / LIBRARY 3]</li>
+      <li>Node.js &amp; Express (including <code>node:sqlite</code>, <code>multer</code>, <code>dotenv</code>, and <code>jsonwebtoken</code>)</li>
+      <li>OWASP Top 10 &amp; OWASP API Security Top 10 (CWE-89, CWE-79, CWE-434, CWE-22, CWE-209, CWE-798, BOLA/IDOR)</li>
+      <li>STRIDE Threat Modeling Framework &amp; Level 1 Data Flow Diagram (DFD) Documentation</li>
     </ul>
-    <p class="ai-note"><strong>AI Assistance Acknowledgement:</strong> [Describe how AI tools assisted in this work, e.g., code generation, debugging and documentation. All outputs were reviewed and understood by the group members.]</p>
+    <p class="ai-note"><strong>AI Assistance Acknowledgement:</strong> AI tools assisted in organizing documentation, structuring vulnerability explanations, and drafting this e-Portfolio markup. All code changes, exploit verifications, and security analyses were reviewed, tested, and understood by the group members.</p>
   </section>
 </main>
 
 <footer>
-  <p><strong>[YOUR NAME]</strong> &middot; Matric No: [YOUR MATRIC] &middot; <span id="year">2025</span></p>
+  <p><strong>SOMAN A/L KANNALAN</strong> &middot; Matric No: A216773 &middot; <span id="year">2026</span></p>
 </footer>
 
 <script>
